@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 客户落地原型工作台 · FDE Demo</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>AI 客户落地原型工作台</h1>
+      <p class="lead">把客户“说不清的需求”拆成场景、方案和可演示的原型样品。本页面为本地原型演示，未接入线上大模型。</p>
+    </div>
+    <div class="who">个人练习项目 · 雍忠能</div>
+  </header>
+
+  <ol class="steps">
+    <li><b>1 读懂客户</b><span>录入原始诉求</span></li>
+    <li><b>2 拆解场景</b><span>关键词归类</span></li>
+    <li><b>3 配置方案</b><span>Agent 与工具</span></li>
+    <li><b>4 原型验证</b><span>现场可演示</span></li>
+  </ol>
+
+  <main class="grid">
+    <section class="panel">
+      <h2>客户诉求录入</h2>
+      <textarea id="requirement" rows="5" placeholder="写下客户原话，例如：家长经常来问孩子最近学得怎么样，能不能自动总结学习情况和薄弱点"></textarea>
+      <div class="chips">
+        <button type="button" data-demo="qa">示例：课后答疑</button>
+        <button type="button" data-demo="assessment">示例：学情测评</button>
+        <button type="button" data-demo="enrollment">示例：招生咨询</button>
+        <button type="button" data-demo="support">示例：客户客服</button>
+      </div>
+
+      <div class="result" id="result">
+        <div class="scene-line">
+          <span class="tag" id="sceneTag">待识别</span>
+          <span id="sceneName"></span>
+        </div>
+        <p class="muted" id="matched"></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>方案配置</h2>
+      <div class="card">
+        <h3 id="planTitle">—</h3>
+        <p id="planScenario" class="muted"></p>
+        <div class="row"><span class="label">搭配 Agent / 工具</span><div id="planTools" class="tools"></div></div>
+        <div class="row"><span class="label">交付形态</span><span id="planPrototype"></span></div>
+      </div>
+
+      <h2>原型预览</h2>
+      <div class="chat" id="chat">
+        <div class="msg bot" id="chatBot">在左侧输入诉求后，这里会出现对应场景的演示回复。</div>
+        <div class="input-row">
+          <input id="chatInput" type="text" placeholder="试着问一句，看看演示回复">
+          <button type="button" id="chatSend">发送</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="notes">
+    <p>边界说明：场景识别为本地关键词规则；示例数据不含真实客户信息；脚本与页面为练习作品，不代表商业交付案例。</p>
+  </footer>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
